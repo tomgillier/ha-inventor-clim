@@ -1,12 +1,12 @@
 {
   "domain": "inventor_clim",
   "name": "Clim Inventor (locale)",
-  "codeowners": ["@Sutiper"],
+  "codeowners": ["@tomgillier"],
   "config_flow": true,
-  "documentation": "https://github.com/Sutiper/ha-inventor-clim",
+  "documentation": "https://github.com/tomgillier/ha-inventor-clim",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/Sutiper/ha-inventor-clim/issues",
+  "issue_tracker": "https://github.com/tomgillier/ha-inventor-clim/issues",
   "loggers": ["tinytuya"],
   "requirements": ["tinytuya==1.21.2"],
   "version": "0.1.0"

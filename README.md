@@ -36,7 +36,7 @@ Celsius uniquement. Modèles reconnus (productKey) : `keycnvksyhjcrg8t` (Comfort
 
 ## Installation (Marketplace de Home Assistant ≥ 2026.11)
 
-1. *Paramètres › Marketplace* › **Ajouter depuis un lien** › `Sutiper/ha-inventor-clim`.
+1. *Paramètres › Marketplace* › **Ajouter depuis un lien** › `tomgillier/ha-inventor-clim`.
 2. Installer, redémarrer Home Assistant.
 3. *Paramètres › Appareils et services* › **Ajouter une intégration** › *Clim Inventor (locale)*.
 
@@ -57,7 +57,7 @@ pip install pytest-homeassistant-custom-component tinytuya==1.21.2 ruff
 ruff check . && pytest
 ```
 
-Le dépôt de travail est sur GitLab (`gitlab.peda.ovh`) ; GitHub en est le miroir lu par
+Le dépôt de travail est sur un GitLab privé ; GitHub en est le miroir lu par
 le Marketplace. Une version = un tag `vX.Y.Z` + une release GitHub, avec la même
 version dans `manifest.json`.
 
