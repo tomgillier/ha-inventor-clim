@@ -64,5 +64,5 @@ version dans `manifest.json`.
 ## Crédits
 
 Correspondance des DP reprise de [Tuya Local](https://github.com/make-all/tuya-local)
-(MIT, Jason Rumney et contributeurs). Communication locale :
+(MIT, Jason Rumney et contributeurs, voir `NOTICE`). Communication locale :
 [tinytuya](https://github.com/jasonacox/tinytuya).
