@@ -1,0 +1,9 @@
+# Lint et tests à chaque poussée (runners Azure). Le miroir GitHub lance en plus
+# hassfest et la validation HACS (.github/workflows/validate.yml).
+tests:
+  image: python:3.14-slim
+  script:
+    - pip install -q pytest-homeassistant-custom-component tinytuya==1.21.2 ruff
+    - ruff check .
+    - ruff format --check .
+    - pytest -q

@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Style Home Assistant : attributs de classe _attr_* mutables assumés.
+ignore = ["RUF012"]

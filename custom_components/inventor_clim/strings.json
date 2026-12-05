@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an Inventor air conditioner",
+        "menu_options": {
+          "import_tuya_local": "Take over a Tuya Local air conditioner (keeps history)",
+          "scan": "Search the network",
+          "manual": "Manual entry"
+        }
+      },
+      "scan_empty": {
+        "title": "No air conditioner found",
+        "description": "No unconfigured Tuya device answered. Check that it is powered and on the same network as Home Assistant.",
+        "menu_options": {
+          "scan": "Search again",
+          "manual": "Manual entry"
+        }
+      },
+      "scan": {
+        "title": "Devices found",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "Manual entry",
+        "data": {
+          "device_id": "Device ID",
+          "host": "IP address",
+          "protocol_version": "Protocol version"
+        }
+      },
+      "credentials": {
+        "title": "Name and local key",
+        "description": "Device {device_id} at {host}. Get the local key with tinytuya wizard or the Tuya IoT platform.\n\n{error}",
+        "data": {
+          "name": "Name",
+          "local_key": "Local key"
+        }
+      },
+      "import_tuya_local": {
+        "title": "Take over from Tuya Local",
+        "description": "The chosen Tuya Local entry will be **disabled** (not deleted) and its entities taken over with the same name and history. If its IP changed, the device is searched automatically.\n\n{error}",
+        "data": {
+          "entry": "Device"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure {name}",
+        "description": "Device {device_id}. Leave the IP address empty to search the network automatically.\n\n{error}",
+        "data": {
+          "host": "IP address",
+          "local_key": "Local key",
+          "protocol_version": "Protocol version",
+          "save_anyway": "Save even if the device does not answer"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The device does not answer with these settings (IP, key or protocol).",
+      "not_found": "Device not found on the network: enter its IP."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "no_tuya_local": "No Tuya Local device to take over.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "entity": {
+    "switch": {
+      "emergency_heat": {
+        "name": "Emergency heat"
+      },
+      "quiet": {
+        "name": "Quiet"
+      },
+      "sleep": {
+        "name": "Sleep"
+      },
+      "health": {
+        "name": "Health"
+      },
+      "turbo": {
+        "name": "Turbo"
+      },
+      "anti_frost": {
+        "name": "Anti-frost"
+      },
+      "self_clean": {
+        "name": "Self clean"
+      },
+      "anti_mould": {
+        "name": "Anti mould"
+      }
+    },
+    "light": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "select": {
+      "vertical_swing": {
+        "name": "Vertical swing",
+        "state": {
+          "top": "Top",
+          "upper": "Upper",
+          "middle": "Middle",
+          "lower": "Lower",
+          "bottom": "Bottom",
+          "swing": "Swing",
+          "stop": "Stop swing",
+          "health_cool": "Health air flow (cool)",
+          "health_heat": "Health air flow (heat)"
+        }
+      },
+      "horizontal_swing": {
+        "name": "Horizontal swing",
+        "state": {
+          "leftmost": "Leftmost",
+          "left": "Left",
+          "middle": "Middle",
+          "right": "Right",
+          "rightmost": "Rightmost",
+          "swing": "Swing"
+        }
+      },
+      "motion_detection": {
+        "name": "Motion detection",
+        "state": {
+          "cancel": "Off",
+          "avoid": "Avoid",
+          "follow": "Follow"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The device rejected the command: {error}"
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} unreachable",
+      "description": "{name} no longer answers at {host} and was not found on the network. Check power and Wi-Fi; if its IP changed, open Reconfigure and leave the IP empty."
+    }
+  }
+}

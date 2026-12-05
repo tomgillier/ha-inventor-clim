@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter une clim Inventor",
+        "menu_options": {
+          "import_tuya_local": "Reprendre une clim de Tuya Local (garde l'historique)",
+          "scan": "Chercher les clims sur le réseau",
+          "manual": "Saisie manuelle"
+        }
+      },
+      "scan_empty": {
+        "title": "Aucune clim trouvée",
+        "description": "Aucune clim Tuya non configurée n'a répondu. Vérifiez qu'elle est allumée et sur le même réseau que Home Assistant.",
+        "menu_options": {
+          "scan": "Chercher à nouveau",
+          "manual": "Saisie manuelle"
+        }
+      },
+      "scan": {
+        "title": "Clims trouvées",
+        "data": {
+          "device": "Clim"
+        }
+      },
+      "manual": {
+        "title": "Saisie manuelle",
+        "data": {
+          "device_id": "ID de l'appareil",
+          "host": "Adresse IP",
+          "protocol_version": "Version du protocole"
+        }
+      },
+      "credentials": {
+        "title": "Nom et clé locale",
+        "description": "Clim {device_id} en {host}. La clé locale se récupère avec tinytuya wizard ou la plateforme Tuya IoT.\n\n{error}",
+        "data": {
+          "name": "Nom",
+          "local_key": "Clé locale"
+        }
+      },
+      "import_tuya_local": {
+        "title": "Reprendre depuis Tuya Local",
+        "description": "L'entrée Tuya Local choisie sera **désactivée** (pas supprimée) et ses entités reprises avec le même nom et le même historique. Si son IP a changé, la clim est recherchée automatiquement.\n\n{error}",
+        "data": {
+          "entry": "Clim"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer {name}",
+        "description": "Clim {device_id}. Laissez l'adresse IP vide pour la chercher automatiquement sur le réseau.\n\n{error}",
+        "data": {
+          "host": "Adresse IP",
+          "local_key": "Clé locale",
+          "protocol_version": "Version du protocole",
+          "save_anyway": "Enregistrer même si la clim ne répond pas"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "La clim ne répond pas avec ces paramètres (IP, clé ou protocole).",
+      "not_found": "Clim introuvable sur le réseau : saisissez son IP."
+    },
+    "abort": {
+      "already_configured": "Cette clim est déjà configurée.",
+      "no_tuya_local": "Aucune clim Tuya Local à reprendre.",
+      "reconfigure_successful": "Configuration mise à jour."
+    }
+  },
+  "entity": {
+    "switch": {
+      "emergency_heat": {
+        "name": "Chauffage d'appoint"
+      },
+      "quiet": {
+        "name": "Silencieux"
+      },
+      "sleep": {
+        "name": "Veille"
+      },
+      "health": {
+        "name": "Ioniseur"
+      },
+      "turbo": {
+        "name": "Turbo"
+      },
+      "anti_frost": {
+        "name": "Hors-gel"
+      },
+      "self_clean": {
+        "name": "Auto-nettoyage"
+      },
+      "anti_mould": {
+        "name": "Anti-moisissure"
+      }
+    },
+    "light": {
+      "display": {
+        "name": "Écran"
+      }
+    },
+    "select": {
+      "vertical_swing": {
+        "name": "Volet vertical",
+        "state": {
+          "top": "Haut",
+          "upper": "Mi-haut",
+          "middle": "Milieu",
+          "lower": "Mi-bas",
+          "bottom": "Bas",
+          "swing": "Balayage",
+          "stop": "Arrêt du balayage",
+          "health_cool": "Flux santé (froid)",
+          "health_heat": "Flux santé (chaud)"
+        }
+      },
+      "horizontal_swing": {
+        "name": "Volet horizontal",
+        "state": {
+          "leftmost": "Tout à gauche",
+          "left": "Gauche",
+          "middle": "Milieu",
+          "right": "Droite",
+          "rightmost": "Tout à droite",
+          "swing": "Balayage"
+        }
+      },
+      "motion_detection": {
+        "name": "Détection de présence",
+        "state": {
+          "cancel": "Désactivée",
+          "avoid": "Éviter",
+          "follow": "Suivre"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "La clim n'a pas accepté la commande : {error}"
+    }
+  },
+  "issues": {
+    "unreachable": {
+      "title": "{name} injoignable",
+      "description": "{name} ne répond plus en {host} et n'a pas été retrouvée sur le réseau. Vérifiez qu'elle est alimentée et connectée au Wi-Fi ; si elle a changé d'IP, ouvrez « Reconfigurer » et laissez l'IP vide."
+    }
+  }
+}
