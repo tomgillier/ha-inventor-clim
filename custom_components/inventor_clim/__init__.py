@@ -77,7 +77,9 @@ def _migrate_from_tuya_local(hass: HomeAssistant, entry: InventorConfigEntry) ->
     new_device = dev_reg.async_get_or_create(
         config_entry_id=entry.entry_id, **device_info(device_id, entry.title)
     )
-    old_device = dev_reg.async_get_device(identifiers={(TUYA_LOCAL, device_id)})
+    old_device = dev_reg.async_get_device_by_identifier(
+        (TUYA_LOCAL, device_id), old_entry_id
+    )
     if old_device is not None:
         dev_reg.async_update_device(
             new_device.id,

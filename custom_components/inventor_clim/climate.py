@@ -39,6 +39,8 @@ from .const import (
 from .coordinator import InventorConfigEntry
 from .entity import ClimEntity
 
+NATIVE_TEMPERATURES = hasattr(ClimateEntity, "native_current_temperature")
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -68,9 +70,6 @@ class InventorClimate(ClimEntity, ClimateEntity):
         | ClimateEntityFeature.TURN_OFF
     )
 
-    # Celsius uniquement : en Fahrenheit la clim utilise d'autres DP (23, 24).
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
-
     @property
     def hvac_mode(self) -> HVACMode | None:
         if self.dp(DP_POWER) is False:
@@ -78,16 +77,26 @@ class InventorClimate(ClimEntity, ClimateEntity):
         mode = DP_TO_MODE.get(self.dp(DP_MODE))
         return HVACMode(mode) if mode else None
 
-    @property
-    def target_temperature(self) -> float | None:
+    def _target(self) -> float | None:
         return self.dp(DP_TARGET_TEMP)
 
-    @property
-    def current_temperature(self) -> float | None:
+    def _current(self) -> float | None:
         value = self.dp(DP_CURRENT_TEMP)
         if value is None:
             return None
         return value / CURRENT_TEMP_SCALE
+
+    # Celsius uniquement : en Fahrenheit la clim utilise d'autres DP (23, 24).
+    # HA 2026.12 renomme les températures en native_* (les anciens noms
+    # cesseront de marcher en 2027.11) : on fournit ceux de la version en place.
+    if NATIVE_TEMPERATURES:
+        _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+        native_target_temperature = property(_target)
+        native_current_temperature = property(_current)
+    else:
+        _attr_temperature_unit = UnitOfTemperature.CELSIUS
+        target_temperature = property(_target)
+        current_temperature = property(_current)
 
     @property
     def fan_mode(self) -> str | None:
