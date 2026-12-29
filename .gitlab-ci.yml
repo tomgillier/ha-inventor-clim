@@ -1,9 +1,11 @@
 # Lint et tests à chaque poussée (runners Azure). Le miroir GitHub lance en plus
 # hassfest et la validation HACS (.github/workflows/validate.yml).
+# habluetooth : version exigée par Home Assistant (package_constraints.txt) ; la 10 a retiré une fonction que les
+# outils de test remplacent. À relever avec pytest-homeassistant-custom-component.
 tests:
   image: python:3.14-slim
   script:
-    - pip install -q pytest-homeassistant-custom-component tinytuya==1.21.2 ruff
+    - pip install -q pytest-homeassistant-custom-component==0.13.375 habluetooth==7.1.2 tinytuya==1.21.2 ruff
     - ruff check .
     - ruff format --check .
     - pytest -q
