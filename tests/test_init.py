@@ -95,3 +95,21 @@ async def test_alerte_si_clim_introuvable(hass, fake_client):
         await hass.async_block_till_done()
     assert hass.states.get("climate.clim_couloir").state == "unavailable"
     assert ir.async_get(hass).async_get_issue(DOMAIN, f"unreachable_{DEVICE_ID}")
+
+
+async def test_temporisation_recherche_et_fin_de_l_alerte(hass, fake_client):
+    entry = await _setup(hass)
+    fake_client.fail = True
+    with patch(f"{CO}.locate", return_value=None) as locate:
+        for _ in range(6):
+            await entry.runtime_data.async_refresh()
+        await hass.async_block_till_done()
+        assert locate.call_count == 1
+    issues = ir.async_get(hass)
+    assert issues.async_get_issue(DOMAIN, f"unreachable_{DEVICE_ID}")
+
+    fake_client.fail = False
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert issues.async_get_issue(DOMAIN, f"unreachable_{DEVICE_ID}") is None
+    assert hass.states.get("climate.clim_couloir").state == HVACMode.OFF
