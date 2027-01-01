@@ -54,8 +54,11 @@ wizard` (compte développeur Tuya IoT) ou l'onglet « Appareils » de la platefo
 
 ```bash
 pip install pytest-homeassistant-custom-component tinytuya==1.21.2 ruff
-ruff check . && pytest
+ruff check . && ruff format --check . && pytest
 ```
+
+La CI exécute ces trois commandes (`ruff check .`, `ruff format --check .`, `pytest -q`).
+Si `ruff format --check` échoue, corriger le formatage avec `ruff format .`.
 
 Le dépôt de travail est sur un GitLab privé ; GitHub en est le miroir lu par
 le Marketplace. Une version = un tag `vX.Y.Z` + une release GitHub, avec la même
